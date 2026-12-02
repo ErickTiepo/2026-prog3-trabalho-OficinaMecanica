@@ -150,7 +150,7 @@ public class TelaVeiculo extends javax.swing.JFrame {
         btnSalvar.setText("Salvar");
         btnSalvar.addActionListener(this::btnSalvarActionPerformed);
         pnVeiculos.add(btnSalvar);
-        btnSalvar.setBounds(1120, 440, 72, 23);
+        btnSalvar.setBounds(1180, 510, 72, 23);
 
         btnLimpar.setBackground(new java.awt.Color(255, 102, 102));
         btnLimpar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -158,7 +158,7 @@ public class TelaVeiculo extends javax.swing.JFrame {
         btnLimpar.setText("Limpar");
         btnLimpar.addActionListener(this::btnLimparActionPerformed);
         pnVeiculos.add(btnLimpar);
-        btnLimpar.setBounds(1040, 440, 72, 23);
+        btnLimpar.setBounds(1100, 510, 72, 23);
 
         tblVeiculos.setBackground(new java.awt.Color(255, 255, 255));
         tblVeiculos.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -174,12 +174,12 @@ public class TelaVeiculo extends javax.swing.JFrame {
         scpVeiculos.setViewportView(tblVeiculos);
 
         pnVeiculos.add(scpVeiculos);
-        scpVeiculos.setBounds(0, 470, 1280, 200);
+        scpVeiculos.setBounds(0, 550, 1280, 200);
 
         labMarcaFipe.setForeground(new java.awt.Color(0, 0, 0));
         labMarcaFipe.setText("Marca(FIPE):");
         pnVeiculos.add(labMarcaFipe);
-        labMarcaFipe.setBounds(470, 70, 70, 16);
+        labMarcaFipe.setBounds(460, 70, 90, 16);
 
         cmbMarcaFipe.setBackground(new java.awt.Color(255, 255, 255));
         cmbMarcaFipe.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
@@ -190,7 +190,7 @@ public class TelaVeiculo extends javax.swing.JFrame {
         labModeloFipe.setForeground(new java.awt.Color(0, 0, 0));
         labModeloFipe.setText("Modelo(FIPE):");
         pnVeiculos.add(labModeloFipe);
-        labModeloFipe.setBounds(470, 120, 74, 16);
+        labModeloFipe.setBounds(460, 120, 90, 16);
 
         cmbModeloFipe.setBackground(new java.awt.Color(255, 255, 255));
         cmbModeloFipe.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
@@ -200,16 +200,7 @@ public class TelaVeiculo extends javax.swing.JFrame {
 
         tbpPrincipal.addTab("Veículos", pnVeiculos);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(tbpPrincipal, javax.swing.GroupLayout.Alignment.TRAILING)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(tbpPrincipal, javax.swing.GroupLayout.Alignment.TRAILING)
-        );
+        getContentPane().add(tbpPrincipal, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
