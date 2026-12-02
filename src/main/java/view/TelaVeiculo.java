@@ -14,11 +14,15 @@ public class TelaVeiculo extends javax.swing.JFrame {
 
     private VeiculoController controller = new VeiculoController();
 
-   public TelaVeiculo() {
+    private int idSelecionado = 0;
+
+    public TelaVeiculo() {
+
         initComponents();
         this.setExtendedState(MAXIMIZED_BOTH);
         atualizarTabela();
         carregarMarcasFipe();
+
     }
 
     private void atualizarTabela() {
@@ -43,6 +47,8 @@ public class TelaVeiculo extends javax.swing.JFrame {
     }
 
     private void limparCampos() {
+        idSelecionado = 0;
+        btnSalvar.setEnabled(true);
         txtPlaca.setText("");
         txtModelo.setText("");
         txtMarca.setText("");
@@ -91,6 +97,11 @@ public class TelaVeiculo extends javax.swing.JFrame {
         cmbMarcaFipe = new javax.swing.JComboBox<>();
         labModeloFipe = new javax.swing.JLabel();
         cmbModeloFipe = new javax.swing.JComboBox<>();
+        btnEditar = new javax.swing.JButton();
+        btnExcluir = new javax.swing.JButton();
+        labPesquisar = new javax.swing.JLabel();
+        txtPesquisar = new javax.swing.JTextField();
+        btnBuscar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -158,7 +169,7 @@ public class TelaVeiculo extends javax.swing.JFrame {
         btnLimpar.setText("Limpar");
         btnLimpar.addActionListener(this::btnLimparActionPerformed);
         pnVeiculos.add(btnLimpar);
-        btnLimpar.setBounds(1100, 510, 72, 23);
+        btnLimpar.setBounds(40, 230, 72, 23);
 
         tblVeiculos.setBackground(new java.awt.Color(255, 255, 255));
         tblVeiculos.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -171,6 +182,11 @@ public class TelaVeiculo extends javax.swing.JFrame {
                 "id", "Placa", "Modelo", "Marca", "Ano", "Status"
             }
         ));
+        tblVeiculos.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblVeiculosMouseClicked(evt);
+            }
+        });
         scpVeiculos.setViewportView(tblVeiculos);
 
         pnVeiculos.add(scpVeiculos);
@@ -197,6 +213,38 @@ public class TelaVeiculo extends javax.swing.JFrame {
         cmbModeloFipe.addActionListener(this::cmbModeloFipeActionPerformed);
         pnVeiculos.add(cmbModeloFipe);
         cmbModeloFipe.setBounds(550, 120, 170, 22);
+
+        btnEditar.setBackground(new java.awt.Color(255, 255, 102));
+        btnEditar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnEditar.setForeground(new java.awt.Color(0, 0, 0));
+        btnEditar.setText("Editar");
+        btnEditar.addActionListener(this::btnEditarActionPerformed);
+        pnVeiculos.add(btnEditar);
+        btnEditar.setBounds(1100, 510, 72, 23);
+
+        btnExcluir.setBackground(new java.awt.Color(255, 51, 51));
+        btnExcluir.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnExcluir.setForeground(new java.awt.Color(0, 0, 0));
+        btnExcluir.setText("Excluir");
+        btnExcluir.addActionListener(this::btnExcluirActionPerformed);
+        pnVeiculos.add(btnExcluir);
+        btnExcluir.setBounds(1020, 510, 72, 23);
+
+        labPesquisar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        labPesquisar.setForeground(new java.awt.Color(0, 0, 0));
+        labPesquisar.setText("Pesquisar:");
+        pnVeiculos.add(labPesquisar);
+        labPesquisar.setBounds(20, 500, 60, 30);
+        pnVeiculos.add(txtPesquisar);
+        txtPesquisar.setBounds(100, 500, 250, 30);
+
+        btnBuscar.setBackground(new java.awt.Color(0, 255, 255));
+        btnBuscar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnBuscar.setForeground(new java.awt.Color(0, 0, 0));
+        btnBuscar.setText("Buscar");
+        btnBuscar.addActionListener(this::btnBuscarActionPerformed);
+        pnVeiculos.add(btnBuscar);
+        btnBuscar.setBounds(360, 500, 75, 30);
 
         tbpPrincipal.addTab("Veículos", pnVeiculos);
 
@@ -266,9 +314,72 @@ public class TelaVeiculo extends javax.swing.JFrame {
         txtModelo.setText(partes[1]);    txtModelo.setText(partes[1]);    }//GEN-LAST:event_cmbModeloFipeActionPerformed
 
     private void pnVeiculosComponentResized(java.awt.event.ComponentEvent evt) {//GEN-FIRST:event_pnVeiculosComponentResized
-       
-        
+
+
         }//GEN-LAST:event_pnVeiculosComponentResized
+
+    private void tblVeiculosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblVeiculosMouseClicked
+        int linha = tblVeiculos.getSelectedRow();
+        if (linha != -1) {
+            idSelecionado = Integer.parseInt(tblVeiculos.getValueAt(linha, 0).toString());
+            txtPlaca.setText(tblVeiculos.getValueAt(linha, 1).toString());
+            txtModelo.setText(tblVeiculos.getValueAt(linha, 2).toString());
+            txtMarca.setText(tblVeiculos.getValueAt(linha, 3).toString());
+            txtAno.setText(tblVeiculos.getValueAt(linha, 4).toString());
+            btnSalvar.setEnabled(false);
+        }
+
+
+    }//GEN-LAST:event_tblVeiculosMouseClicked
+
+    private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
+        try {
+            controller.atualizar(
+                    idSelecionado,
+                    txtPlaca.getText(),
+                    txtModelo.getText(),
+                    txtMarca.getText(),
+                    txtAno.getText()
+            );
+            JOptionPane.showMessageDialog(this, "Veículo atualizado com sucesso!");
+            limparCampos();
+            atualizarTabela();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, e.getMessage());
+        }
+
+
+    }//GEN-LAST:event_btnEditarActionPerformed
+
+    private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
+        try {
+            controller.excluir(idSelecionado);
+            JOptionPane.showMessageDialog(this, "Veículo excluído com sucesso!");
+            limparCampos();
+            atualizarTabela();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, e.getMessage());
+        }    }//GEN-LAST:event_btnExcluirActionPerformed
+
+    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+        try {
+            List<Veiculo> lista = controller.buscar(txtPesquisar.getText());
+            DefaultTableModel modelo = (DefaultTableModel) tblVeiculos.getModel();
+            modelo.setRowCount(0);
+
+            for (Veiculo v : lista) {
+                modelo.addRow(new Object[]{
+                    v.getId(),
+                    v.getPlaca(),
+                    v.getModelo(),
+                    v.getMarca(),
+                    v.getAno(),
+                    v.getStatus()
+                });
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, e.getMessage());
+        }    }//GEN-LAST:event_btnBuscarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -296,6 +407,9 @@ public class TelaVeiculo extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBuscar;
+    private javax.swing.JButton btnEditar;
+    private javax.swing.JButton btnExcluir;
     private javax.swing.JButton btnLimpar;
     private javax.swing.JButton btnSalvar;
     private javax.swing.JComboBox<String> cmbMarcaFipe;
@@ -305,6 +419,7 @@ public class TelaVeiculo extends javax.swing.JFrame {
     private javax.swing.JLabel labMarcaFipe;
     private javax.swing.JLabel labModelo;
     private javax.swing.JLabel labModeloFipe;
+    private javax.swing.JLabel labPesquisar;
     private javax.swing.JLabel labPlaca;
     private javax.swing.JLabel labTitulo;
     private javax.swing.JPanel pnVeiculos;
@@ -314,6 +429,7 @@ public class TelaVeiculo extends javax.swing.JFrame {
     private javax.swing.JTextField txtAno;
     private javax.swing.JTextField txtMarca;
     private javax.swing.JTextField txtModelo;
+    private javax.swing.JTextField txtPesquisar;
     private javax.swing.JTextField txtPlaca;
     // End of variables declaration//GEN-END:variables
 }
